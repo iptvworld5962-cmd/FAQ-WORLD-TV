@@ -1,4 +1,8 @@
+<!doctype html>
+<html lang="fr">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
 <title>FAQ WORLD TV</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -168,12 +172,240 @@ footer { padding-block: 30px 44px; color: #6b6b73; font-size: 13px; }
 .sheet-foot .btn { padding: 9px 16px; font-size: 14px; }
 
 .btn:focus-visible, #copy:focus-visible, #close:focus-visible, #clear:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Bandeau d'état du service */
+.status {
+  --c: #1db954;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding-block: 10px; font-size: 14.5px; font-weight: 500; text-align: left;
+  color: #e4e4e7;
+  background:
+    radial-gradient(ellipse 40% 140% at 50% 0%, rgba(227,38,47,.28), transparent 70%),
+    #000;
+  border-bottom: 1px solid rgba(227,38,47,.45);
+}
+.status .pill {
+  flex: none; display: inline-flex; align-items: center; gap: 7px;
+  background: var(--c); color: #fff; border-radius: 3px; padding: 3px 9px 2px;
+  font-family: var(--display); font-size: 17px; line-height: 1; letter-spacing: .08em;
+}
+.status .pill b { font-weight: 400; }
+.status i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: pulse 2s infinite; }
+.status.warn { --c: #f5a524; }
+.status.down { --c: #e3262f; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+/* Écrans de l'appli redessinés */
+.tv-hint { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 14px 0 8px !important; }
+.tvsteps { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 12px; margin: 0 0 14px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.tv { flex: 0 0 250px; margin: 0; scroll-snap-align: start; }
+.tv figcaption { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; font-size: 13.5px; line-height: 1.35; color: #d4d4d8; }
+.tv figcaption b { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: #fff; font-size: 12px; }
+.scr {
+  --sel: #2f8ff0;
+  position: relative; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden;
+  border: 3px solid #1b1b1e; box-shadow: 0 0 0 1px #2e2e33, 0 8px 20px rgba(0,0,0,.45);
+  font-family: Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 8.5px; color: #f2f2f5; line-height: 1.2;
+}
+.scr .it { padding: 4px 8px; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scr .it small { display: block; font-size: 7px; opacity: .8; margin-top: 1px; }
+.scr .hl { background: var(--sel); color: #fff; box-shadow: 0 0 0 1.5px var(--red), 0 0 10px rgba(227,38,47,.6); position: relative; }
+.scr .hl::after { content: "◀"; position: absolute; right: 5px; top: 50%; translate: 0 -50%; color: #fff; font-size: 8px; }
+.scr.home { display: grid; grid-template-columns: 44% 1fr; background: linear-gradient(160deg, #4b4e5c, #343644); }
+.scr.home .side { background: linear-gradient(170deg, #8d90a0, #6f7186); padding: 8px 6px; display: flex; flex-direction: column; gap: 1px; }
+.scr.home .side { gap: 0; }
+.scr.home .side .it { padding-block: 2.5px; }
+.scr.home .side .hl { margin-top: auto; padding-block: 4px; }
+.scr.home .lg { font-weight: 900; font-size: 11px; letter-spacing: .02em; margin: 2px 0 8px 6px; }
+.scr.home .lg span { font-weight: 700; color: #bfe9f2; }
+.scr.home .list { padding: 16px 6px 6px; display: flex; flex-direction: column; gap: 1px; font-weight: 600; }
+.scr.panel { background: #1d2030; }
+.scr .dim { position: absolute; inset: 0 auto 0 0; width: 22%; background: linear-gradient(180deg, #2b3d2a, #1f2a3a 45%, #141822); }
+.scr .dim::after { content: ""; position: absolute; inset: 54% 10% 8% 10%; background: repeating-linear-gradient(#3a3f4f 0 5px, transparent 5px 11px); opacity: .7; }
+.scr .pn { position: absolute; inset: 0 0 0 22%; background: linear-gradient(170deg, #575a68, #6c6e88); display: flex; flex-direction: column; gap: 1px; padding: 0 8px 6px; }
+.scr .pt { margin: 0 -8px 6px; padding: 8px 10px; background: #8a8d9a; font-size: 12px; font-weight: 700; }
+/* Section Découvrir P.I Connect */
+.app { margin-top: 30px; padding-block: 34px 10px; border-top: 1px solid var(--line); }
+.app-hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 36px; align-items: center; }
+.app-hero > * { min-width: 0; }
+.app-kicker { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+.app h2 { margin: 0 0 14px; font-family: var(--display); font-weight: 400; font-size: clamp(48px, 8vw, 84px); line-height: .9; }
+.app h2 em { font-style: normal; color: var(--red); }
+.app-copy > p { color: #d4d4d8; font-size: 17px; margin: 0 0 18px; max-width: 44ch; }
+.app-badges { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.app-badges li { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.07); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 700; }
+.app-badges b { color: var(--red); font-weight: 400; }
+.app-visual { position: relative; }
+.app-visual::before { content: ""; position: absolute; inset: -10% -6% -14%; background: radial-gradient(closest-side, rgba(227,38,47,.35), transparent); z-index: 0; }
+.app-tv { position: relative; z-index: 1; padding: 8px; background: #050505; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.6), 0 0 0 1px #2e2e33; transform: perspective(900px) rotateY(-8deg); }
+.app-tv::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 30%; height: 6px; translate: -50% 0; background: #1f1f22; border-radius: 0 0 6px 6px; }
+.scr.big { font-size: clamp(9px, 1.4vw, 14px); border: 0; box-shadow: none; border-radius: 4px; }
+.scr.big .lg { font-size: 1.4em; }
+.scr .hl-soft { background: rgba(255,255,255,.22); }
+.feat { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.feat li { background: var(--row); border: 1px solid var(--line); border-radius: 8px; padding: 18px 16px; display: flex; flex-direction: column; gap: 6px; transition: border-color .2s, transform .2s; }
+.feat li:hover { border-color: var(--red); transform: translateY(-2px); }
+.feat .ico { width: 42px; height: 42px; border-radius: 8px; display: grid; place-items: center; background: rgba(227,38,47,.14); margin-bottom: 6px; }
+.feat svg { width: 22px; height: 22px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.feat svg .fill { fill: var(--red); stroke: none; }
+.feat b { font-size: 16px; }
+.feat li > span:last-child { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.app-cta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; color: var(--muted); font-weight: 600; }
+@media (max-width: 900px) { .feat { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 720px) {
+  .app-hero { grid-template-columns: 1fr; gap: 26px; }
+  .app-tv { transform: none; }
+  .feat { margin-top: 30px; gap: 8px; }
+  .feat li { padding: 14px 12px; }
+  .feat li > span:last-child { font-size: 13px; }
+  .app-cta .btn { width: 100%; justify-content: center; }
+}
+
+/* Tuto d'installation */
+.ans .step-h { display: flex; align-items: center; gap: 10px; margin: 22px 0 8px; font-size: 17px; color: var(--ink); }
+.ans .step-h b { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; font-family: var(--display); font-weight: 400; font-size: 18px; }
+.ans .devices { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; }
+.ans .devices span { background: rgba(255,255,255,.08); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--ink); font-weight: 600; }
+.ans .path { display: inline; background: rgba(255,255,255,.08); border-radius: 4px; padding: 1px 6px; color: var(--ink); font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.dev-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.dev-tabs button { font: inherit; font-size: 14px; font-weight: 700; color: var(--muted); background: transparent; border: 1.5px solid var(--line); border-radius: 4px; padding: 7px 12px; cursor: pointer; }
+.dev-tabs button:hover { color: var(--ink); border-color: var(--ink); }
+.dev-tabs button[aria-selected="true"] { background: var(--ink); color: #0b0b0c; border-color: var(--ink); }
+.dev-tabs button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.scr.dl { background: #17181c; font-family: Roboto, Arial, sans-serif; }
+.scr.dl .dlbar { background: #f57c00; color: #fff; font-weight: 700; font-size: 10px; padding: 6px 10px; }
+.scr.dl .dlbody { padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+.scr.dl .dlbody.center { align-items: center; text-align: center; justify-content: center; height: calc(100% - 26px); }
+.scr.dl .lbl { font-size: 8px; opacity: .9; }
+.scr.dl .field { border: 1.5px solid #f57c00; border-radius: 3px; padding: 5px 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+.scr.dl .go { background: #f5c518; color: #111; text-align: center; font-weight: 700; padding: 4px; border-radius: 3px; position: relative; }
+.scr.dl .prog { width: 70%; height: 6px; background: #333; border-radius: 3px; overflow: hidden; }
+.scr.dl .prog i { display: block; width: 62%; height: 100%; background: #f57c00; }
+.scr.dl .app { font-weight: 900; font-size: 13px; border: 1.5px solid #3ec6e0; border-radius: 4px; padding: 2px 6px; }
+.scr.dl .app span { font-weight: 500; font-size: 8px; color: #3ec6e0; }
+.scr.dl .ok { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #fff; display: grid; place-items: center; font-size: 11px; }
+.scr.dl .row { display: flex; gap: 6px; width: 100%; }
+.scr.dl .bt { flex: 1; background: #2c2d33; padding: 4px; border-radius: 3px; font-weight: 600; position: relative; }
+.scr.dl .bt.y { background: #f5c518; color: #111; }
+.scr.dl .hl { box-shadow: 0 0 0 1.5px var(--red), 0 0 10px rgba(227,38,47,.6); }
+.scr.dl .hl::after { color: #111; }
+
+.scr.zen { --zb: #2f52d8; display: grid; grid-template-columns: 30% 1fr; background: linear-gradient(160deg, #3a5ee6, #2341c4); font-family: "DM Sans", Arial, sans-serif; font-weight: 700; }
+.scr.zen.icons { grid-template-columns: 11% 1fr; }
+.scr.zen .zside { background: rgba(255,255,255,.1); padding: 12px 5px; display: flex; flex-direction: column; justify-content: center; gap: 1px; font-weight: 500; }
+.scr.zen.icons .zside .it { text-align: center; padding-inline: 0; font-size: 6px; opacity: .85; }
+.scr.zen .zside .it.on { background: rgba(255,255,255,.2); border-radius: 6px; }
+.scr.zen .zside .hl, .scr.zen .zmain .hl { background: rgba(255,255,255,.28); color: #fff; }
+.scr.zen .zmain { padding: 0 0 6px; display: flex; flex-direction: column; gap: 1px; justify-content: center; }
+.scr.zen .zmain .it { padding: 5px 10px; border-radius: 0; }
+.scr.zen .zt { text-align: right; padding: 7px 10px; font-size: 10px; background: rgba(0,0,0,.08); margin-bottom: 2px; }
+.scr.zen .zh { padding: 6px 10px 2px; font-size: 9px; }
+.scr.zen .dimtxt { opacity: .75; font-weight: 500; }
+.scr.zen.src { display: block; }
+.scr.zen.src .zt { padding: 4px 10px; font-size: 9px; margin-bottom: 0; }
+.scr.zen.src .zbtns { gap: 2px; }
+.scr.zen.src .zbtns .zh { padding: 1px 0 0; font-size: 8px; }
+.scr.zen.src .pill { padding: 2px 6px; line-height: 1.15; }
+.scr.zen.src .zinfo { padding-top: 12px; }
+.scr.zen .zcols { display: grid; grid-template-columns: 58% 1fr; gap: 6px; padding: 0 8px; }
+.scr.zen .zbtns { display: flex; flex-direction: column; gap: 3px; }
+.scr.zen .zbtns .zh { padding: 2px 0; }
+.scr.zen .pill { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.06); border-radius: 999px; text-align: center; padding: 3px 6px; font-weight: 500; font-size: 7.5px; position: relative; }
+.scr.zen .pill.del { border-color: #ff4f7a; color: #ff7c9c; }
+.scr.zen .pill.add { align-self: flex-start; padding-inline: 10px; }
+.scr.zen .pill.hl { color: #fff; box-shadow: 0 0 0 1.5px #fff, 0 0 10px rgba(227,38,47,.7); }
+.scr.zen .pill.del.hl { background: #ff4466; border-color: #ff4466; }
+.scr.zen .pill.add.hl { background: #fff; color: #2341c4; }
+.scr.zen .pill.hl::after { color: inherit; }
+.scr.zen .pill.add.hl { padding-right: 16px; }
+.scr.zen .zinfo { padding-top: 16px; display: flex; flex-direction: column; gap: 3px; font-size: 7px; font-weight: 500; }
+.scr.zen .zname { display: flex; align-items: center; gap: 4px; font-weight: 800; font-size: 7.5px; text-transform: uppercase; }
+.scr.zen .zname i { width: 8px; height: 8px; border-radius: 50%; background: #f03ce8; }
+@media (max-width: 720px) { .tv { flex-basis: 74vw; } .scr { font-size: 9.5px; } }
+
+/* Recherches fréquentes */
+.suggest { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+.suggest button { font: inherit; font-size: 14px; color: var(--ink); background: rgba(255,255,255,.07); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; cursor: pointer; }
+.suggest button:hover { border-color: var(--ink); }
+
+/* Fiche : réponse courte, questions liées, avis */
+.short { display: grid; gap: 4px; background: rgba(255,255,255,.06); border-radius: 6px; padding: 12px 14px; margin: 0 0 18px; font-size: 16.5px; font-weight: 500; color: var(--ink); }
+.short b { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.rel { margin-top: 18px; }
+.rel h4 { margin: 0 0 8px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.rel button { display: flex; width: 100%; justify-content: space-between; gap: 12px; text-align: left; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: none; border: 0; border-top: 1px solid var(--line); padding: 11px 0; cursor: pointer; }
+.rel button::after { content: "›"; color: var(--red); font-size: 20px; line-height: 1; }
+.rel button:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
+.fb { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-weight: 600; }
+.fb-btns { display: flex; gap: 8px; }
+.fb button { font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background: rgba(255,255,255,.08); border: 1px solid var(--line); border-radius: 4px; padding: 7px 14px; cursor: pointer; }
+.fb button:hover { border-color: var(--ink); }
+.sheet-foot.alert { background: rgba(227,38,47,.12); border: 1px solid rgba(227,38,47,.5); border-radius: 6px; padding: 14px; color: var(--ink); }
+.copy-link { margin-top: 14px; font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.copy-link:hover { color: var(--ink); }
+.card .go { display: none; }
+
+/* Rangée "Les plus demandées" : grands chiffres façon Top 10 */
+.ranked { flex: 0 0 auto; display: flex; align-items: flex-end; }
+.ranked .num {
+  font-family: var(--display); font-size: 170px; line-height: .78; flex: none; margin-right: -16px;
+  color: var(--bg); -webkit-text-stroke: 3px #6b6b73; position: relative; z-index: 0; user-select: none;
+}
+.ranked .card { flex: 0 0 240px; position: relative; z-index: 1; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--ink); }
+.suggest button:focus-visible, .rel button:focus-visible, .fb button:focus-visible, .copy-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Téléphone */
+@media (max-width: 720px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  nav { flex-wrap: wrap; gap: 10px; padding-block: 10px 12px; }
+  .search { flex: 1 1 100%; order: 3; margin-left: 0; }
+  #q { font-size: 16px; padding-block: 11px; }
+  .hero { padding-block: 26px 30px; }
+  .hero::after { height: 40px; }
+  h1 { font-size: clamp(46px, 14vw, 64px); }
+  .hero p { font-size: 16px; margin-bottom: 18px; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { justify-content: center; width: 100%; padding-block: 13px; }
+  .rowblock { padding-block: 14px; }
+  .rowblock h2 { font-size: 18px; flex-wrap: wrap; }
+  .top3 {
+    display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px;
+    margin-right: calc(-1 * max(20px, env(safe-area-inset-right, 0px))); padding-right: 20px;
+  }
+  .top3 li { flex: 0 0 78vw; scroll-snap-align: start; }
+  .top3 .num { font-size: 108px; margin-right: -8px; -webkit-text-stroke-width: 2px; }
+  .top3 .tile { min-height: 0; padding: 14px; }
+  .rail { margin-right: calc(-1 * max(20px, env(safe-area-inset-right, 0px))); padding-right: 20px; }
+  .card { flex: 0 0 72vw; min-height: 132px; }
+  .card:hover, .card:focus-visible { transform: none; }
+  .ranked .num { font-size: 120px; -webkit-text-stroke-width: 2px; }
+  .ranked .card { flex-basis: 62vw; }
+  .suggest { margin-top: 16px; }
+  #results .grid { grid-template-columns: 1fr; }
+  .contact > * { padding: 22px 18px; }
+  .btn-snap { width: 100%; justify-content: center; }
+  footer { padding-block: 20px 24px; }
+
+  .overlay { place-items: end center; padding: 0; }
+  .sheet { width: 100%; max-height: 90vh; border-radius: 16px 16px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); animation-name: slideup; }
+  @keyframes slideup { from { transform: translateY(40px); opacity: 0; } }
+  .sheet-art { height: 84px; }
+  .sheet-body { padding: 0 18px 22px; }
+  .sheet-body h3 { font-size: 21px; }
+  .sheet-foot .btn { width: 100%; justify-content: center; }
+}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 
+<div class="status pad" id="status" role="status"><span class="pill"><i></i><b id="statusLabel"></b></span><span id="statusText"></span></div>
+
 <nav class="pad">
   <a class="brand" href="#top">WORLD<span>TV</span></a>
-  <div class="nav-links"><a href="#reflexes">Les réflexes</a><a href="#faq">Questions</a><a href="#contact">Contact</a></div>
+  <div class="nav-links"><a href="#reflexes">Les réflexes</a><a href="#faq">Questions</a><a href="#appli">L’appli</a><a href="#contact">Contact</a></div>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Rechercher un problème" autocomplete="off" aria-label="Rechercher dans la FAQ">
@@ -190,6 +422,7 @@ footer { padding-block: 30px 44px; color: #6b6b73; font-size: 13px; }
       <button class="btn btn-white" type="button" id="goSearch"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>Chercher une solution</button>
       <a class="btn btn-grey" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01" stroke-linecap="round"/></svg>Contacter l’assistance</a>
     </div>
+    <div class="suggest" id="suggest"><span>Recherches fréquentes :</span></div>
   </div>
 </header>
 
@@ -211,6 +444,40 @@ footer { padding-block: 30px 44px; color: #6b6b73; font-size: 13px; }
     </section>
     <div id="faq"></div>
   </div>
+
+  <section class="app" id="appli" aria-labelledby="appli-t">
+    <div class="app-hero">
+      <div class="app-copy">
+        <p class="app-kicker">L’application</p>
+        <h2 id="appli-t">Découvrez<br><em>P.I Connect</em></h2>
+        <p>Un lecteur pensé pour la télé : rapide, clair et facile à prendre en main avec la télécommande. Chaînes en direct, films et séries au même endroit.</p>
+        <ul class="app-badges">
+          <li><b>⚡</b>Rapide et fluide</li>
+          <li><b>🛡</b>Sécurisé</li>
+          <li><b>✦</b>Personnalisable</li>
+        </ul>
+      </div>
+      <div class="app-visual" aria-hidden="true">
+        <div class="app-tv"><div class="scr home big"><div class="side"><div class="lg">P.I <span>CONNECT</span></div><div class="it">Rechercher</div><div class="it hl-soft">TV</div><div class="it">Films</div><div class="it">Séries</div><div class="it">Enregistrements</div><div class="it">Ma liste</div><div class="it">Paramètres</div></div><div class="list"><div class="it">Favoris</div><div class="it">Toutes les chaînes</div><div class="it hl-soft">France</div><div class="it">Sport</div><div class="it">Enfants</div><div class="it">Documentaires</div></div></div></div>
+      </div>
+    </div>
+
+    <ul class="feat">
+      <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></span><b>Guide TV</b><span>Le programme de chaque chaîne, ce qui passe maintenant et ensuite.</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></span><b>Replay</b><span>Revenez en arrière sur les chaînes compatibles pour rattraper un programme.</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" class="fill"/></svg></span><b>Enregistrements</b><span>Enregistrez un programme et regardez-le quand vous voulez.</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><b>Favoris et Ma liste</b><span>Gardez vos chaînes, films et séries préférés à portée de main.</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><b>Contrôle parental</b><span>Protégez certaines catégories avec un code PIN.</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><b>Plusieurs listes</b><span>Ajoutez et gérez plusieurs listes de lecture dans l’appli.</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><b>Recherche</b><span>Trouvez une chaîne, un film ou une série en quelques lettres.</span></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><b>Personnalisation</b><span>Organisez les groupes, l’apparence et le lecteur à votre goût.</span></li>
+    </ul>
+
+    <div class="app-cta">
+      <span>Pas encore installée ?</span>
+      <a class="btn btn-white" href="#souscrire" id="openInstall">Voir le tuto d’installation</a>
+    </div>
+  </section>
 
   <section id="contact" class="contact">
     <div>
@@ -238,7 +505,7 @@ Problème : </pre>
   </section>
 </main>
 
-<footer class="pad">WORLD TV · Assistance P.I Connect</footer>
+<footer class="pad"><span>WORLD TV · Assistance P.I Connect · Mise à jour : novembre 2026</span><a href="#top">Revenir en haut ↑</a></footer>
 
 <div class="overlay" id="overlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -246,8 +513,15 @@ Problème : </pre>
     <div class="sheet-body">
       <div class="k" id="sheetCat"></div>
       <h3 id="sheetTitle"></h3>
+      <div class="short"><b>En bref</b><span id="sheetShort"></span></div>
       <div class="ans" id="sheetAns"></div>
-      <div class="sheet-foot"><span>Ça n’a pas marché ?</span><a class="btn btn-snap" id="sheetSnap" href="#" target="_blank" rel="noopener">Écrire sur Snap</a></div>
+      <div class="rel" id="sheetRel"></div>
+      <div class="fb" id="fb">
+        <span id="fbQ">Cette réponse vous a aidé ?</span>
+        <span class="fb-btns"><button type="button" data-fb="yes">👍 Oui</button><button type="button" data-fb="no">👎 Non</button></span>
+      </div>
+      <div class="sheet-foot" id="sheetFoot"><span>Ça n’a pas marché ? Envoyez-moi le nom de cette question.</span><a class="btn btn-snap" id="sheetSnap" href="#" target="_blank" rel="noopener">Écrire sur Snap</a></div>
+      <button class="copy-link" id="copyLink" type="button" hidden>Copier le lien de cette question</button>
     </div>
   </div>
 </div>
@@ -256,63 +530,202 @@ Problème : </pre>
 // ▼ Votre pseudo Snapchat (sans le @)
 const SNAP_USERNAME = "netflex_5962";
 
-// ▼ Les questions : thème (cat), question (q), réponse en HTML (a)
+// ▼ Bandeau d'état du service
+//   etat : "ok" (vert), "warn" (orange, perturbation) ou "down" (rouge, panne)
+//   ex. { etat: "warn", message: "Coupure sur certaines chaînes sport, retour prévu vers 21 h" }
+const STATUS = { etat: "ok", message: "Tout fonctionne correctement. Installez-vous, la séance peut commencer 🍿" };
+const STATUS_LABEL = { ok: "En ligne", warn: "Perturbation", down: "En panne" };
+document.getElementById("status").classList.add(STATUS.etat);
+document.getElementById("statusLabel").textContent = STATUS_LABEL[STATUS.etat];
+document.getElementById("statusText").textContent = STATUS.message;
+
+// ▼ Les questions : thème (cat), question (q), id (pour le lien direct), top (question populaire),
+//   short (réponse en une phrase), keys (mots que les clients tapent), rel (questions liées), a (réponse détaillée en HTML)
 // Blocs utiles dans les réponses : <div class="tip">astuce</div> et <div class="url"><code>adresse</code><button class="copy-url" type="button">Copier l’adresse</button></div>
 const SERVER = "http://1.fr2fr.top:8080";
+
+// Écrans de l'appli P.I Connect redessinés (l'élément surligné est celui à sélectionner)
+const scrMenu = (title, items, hl) => `<div class="scr panel"><div class="dim"></div><div class="pn"><div class="pt">${title}</div>${
+  items.map(([a, b], i) => `<div class="it${i === hl ? " hl" : ""}">${a}${b ? `<small>${b}</small>` : ""}</div>`).join("")}</div></div>`;
+const shot = (n, screen, caption) => `<figure class="tv">${screen}<figcaption><b>${n}</b><span>${caption}</span></figcaption></figure>`;
+const SCREENS_PI = `<div class="tvsteps" aria-label="Le parcours en images">
+${shot(1, `<div class="scr home"><div class="side"><div class="lg">P.I <span>CONNECT</span></div>${
+  ["Rechercher", "TV", "Films", "Séries", "Enregistrements", "Ma liste"].map(x => `<div class="it">${x}</div>`).join("")
+}<div class="it hl">⚙ Paramètres</div></div><div class="list">${
+  ["Favoris", "Toutes les chaînes", "France", "Sport", "Enfants", "Documentaires"].map(x => `<div class="it">${x}</div>`).join("")
+}</div></div>`, "Ouvrez <strong>Paramètres</strong>, en bas du menu")}
+${shot(2, scrMenu("Paramètres", [["Général"], ["Listes de lecture"], ["EPG (guide des programmes TV)"], ["Apparence"], ["Lecteur"], ["Télécommande"]], 1), "Choisissez <strong>Listes de lecture</strong>")}
+${shot(3, scrMenu("Listes de lecture", [["✓ Pi Connect", "Chaînes, films, séries"], ["Tri des listes de lecture", "Par nom"], ["Ajouter une liste de lecture"], ["Mettre à jour toutes les listes"]], 0), "Sélectionnez votre liste <strong>Pi Connect</strong>")}
+${shot(4, scrMenu("Pi Connect", [["Replay", "Xtream Codes"], ["Paramètres Xtream Codes"], ["Gérer les groupes"], ["Mettre à jour la liste de lecture"], ["Supprimer la liste de lecture"]], 4), "Descendez tout en bas : <strong>Supprimer la liste de lecture</strong>")}
+${shot(5, scrMenu("Listes de lecture", [["Tri des listes de lecture", "Par nom"], ["Ajouter une liste de lecture"], ["Mettre à jour toutes les listes"]], 1), "Puis <strong>Ajouter une liste de lecture</strong> et entrez vos identifiants")}
+</div>`;
+
+// Écrans Downloader redessinés (installation de P.I Connect)
+const DL_CODE = "5573793";
+const dlScr = body => `<div class="scr dl"><div class="dlbar">Downloader</div>${body}</div>`;
+const SCREENS_DL = `<div class="tvsteps" aria-label="L’installation en images">
+${shot(1, dlScr(`<div class="dlbody"><div class="lbl">Enter a URL, Search Term, or Short Code:</div><div class="field">${DL_CODE}</div><div class="go hl">Go</div></div>`), "Tapez le code <strong>" + DL_CODE + "</strong> puis <strong>Go</strong>")}
+${shot(2, dlScr(`<div class="dlbody center"><div class="lbl">Téléchargement…</div><div class="prog"><i></i></div></div>`), "Patientez pendant le <strong>téléchargement</strong>")}
+${shot(3, dlScr(`<div class="dlbody center"><div class="app">P.I <span>connect</span></div><div class="lbl">Voulez-vous installer cette application ?</div><div class="row"><div class="bt">Annuler</div><div class="bt y hl">Installer</div></div></div>`), "Choisissez <strong>Installer</strong>")}
+${shot(4, dlScr(`<div class="dlbody center"><div class="ok">✓</div><div class="lbl">Application installée</div><div class="row"><div class="bt">OK</div><div class="bt y hl">Ouvrir</div></div></div>`), "Puis <strong>Ouvrir</strong> : c’est prêt !")}
+</div>`;
+
+// Écrans Zen Player redessinés
+const zenSettings = (hlMenu, hlRow) => `<div class="scr zen${hlMenu ? "" : " icons"}"><div class="zside">${
+  ["Recherche", "TV", "Films", "Séries", "Profil", "Réglages"].map((x, i) => `<div class="it${i === 5 ? (hlMenu ? " hl" : " on") : ""}">${hlMenu ? x : "●"}</div>`).join("")
+}</div><div class="zmain">${hlMenu ? "" : `<div class="zt">Réglages</div>`}${
+  ["Vos sources IPTV", "Réglages IPTV", "Lecteur vidéo", "Downloads"].map((x, i) => `<div class="it${i === hlRow ? " hl" : ""}">${x}</div>`).join("")
+}<div class="zh">Contact</div><div class="it dimtxt">Page de support</div></div></div>`;
+const zenSources = hl => `<div class="scr zen src"><div class="zt">Vos sources IPTV</div><div class="zcols"><div class="zbtns"><div class="zh">Source active</div>${
+  ["Rafraîchir", "Modifier", "Masquer des catégories"].map(x => `<div class="pill">${x}</div>`).join("")
+}<div class="pill del${hl === "del" ? " hl" : ""}">🗑 Supprimer</div><div class="zh">Autres sources</div><div class="pill add${hl === "add" ? " hl" : ""}">Ajouter une source</div></div><div class="zinfo"><div class="zname"><i></i>Votre source</div>${
+  ["Xtream Status", "Date d’expiration", "Écrans simultanés", "Chaînes - Films - Séries"].map(x => `<div>${x}</div>`).join("")
+}</div></div></div>`;
+const SCREENS_ZEN = `<div class="tvsteps" aria-label="Le parcours Zen Player en images">
+${shot(1, zenSettings(true, -1), "Ouvrez <strong>Réglages</strong> dans le menu de gauche")}
+${shot(2, zenSettings(false, 0), "Choisissez <strong>Vos sources IPTV</strong>")}
+${shot(3, zenSources("del"), "Sous Source active, appuyez sur <strong>Supprimer</strong>")}
+${shot(4, zenSources("add"), "Puis <strong>Ajouter une source</strong> : identifiant, mot de passe et adresse du serveur")}
+</div>`;
 const FAQ = [
-  { cat: "Connexion", q: "Je n’arrive pas à me connecter à P.I Connect",
+  { cat: "Connexion", q: "Je n’arrive pas à me connecter à P.I Connect", id: "connexion-pi-connect",
+    short: "Supprimez votre liste de lecture dans les paramètres, puis ajoutez-la à nouveau avec vos identifiants.",
+    keys: "login connecter marche pas bug bloque playlist", rel: ["identifiants-refuses", "message-erreur", "chargement-bloque"],
     a: `<p>Si un message d’erreur s’affiche ou si l’application reste bloquée en chargement, voici la manipulation à faire :</p>
-<ol><li>Ouvrez les <strong>Paramètres</strong> de l’application.</li><li>Allez dans la rubrique <strong>Liste de lecture</strong>.</li><li>Appuyez sur votre liste de lecture actuelle.</li><li>Faites défiler jusqu’en bas et <strong>supprimez</strong> la liste de lecture.</li><li>Choisissez <strong>Ajouter une nouvelle liste de lecture</strong>.</li><li>Saisissez à nouveau votre identifiant et votre mot de passe.</li><li>Validez et patientez quelques instants.</li></ol>
+<p class="tv-hint">Le parcours en images (faites glisser) :</p>
+${SCREENS_PI}
+<ol><li>Ouvrez les <strong>Paramètres</strong> de l’application.</li><li>Allez dans la rubrique <strong>Listes de lecture</strong>.</li><li>Appuyez sur votre liste de lecture actuelle (<strong>Pi Connect</strong>).</li><li>Faites défiler jusqu’en bas et choisissez <strong>Supprimer la liste de lecture</strong>.</li><li>De retour dans Listes de lecture, choisissez <strong>Ajouter une liste de lecture</strong>.</li><li>Saisissez à nouveau votre identifiant et votre mot de passe.</li><li>Validez et patientez quelques instants.</li></ol>
 <div class="tip">Astuce : saisissez vos identifiants à la main ou, si vous les copiez-collez, vérifiez qu’aucun espace ne s’est glissé au début ou à la fin.</div>` },
-  { cat: "Connexion", q: "Je n’arrive pas à me connecter à une autre application (Zen Player ou IPTV Smarters Pro)",
+  { cat: "Connexion", q: "Je n’arrive pas à me connecter sur Zen Player ou IPTV Smarters Pro", id: "connexion-autre-appli",
+    short: "Recréez la playlist en mode « identifiant + mot de passe + serveur », avec l’adresse du serveur ci-dessous.",
+    keys: "smarters zen iptv serveur url adresse dns playlist login", rel: ["identifiants-refuses", "message-erreur"],
     a: `<p>Si vous utilisez une autre application que P.I Connect, suivez ces étapes :</p>
+<p class="tv-hint">Sur Zen Player, en images (faites glisser) :</p>
+${SCREENS_ZEN}
 <ol><li>Ouvrez les paramètres de votre application.</li><li>Allez dans <strong>Liste de lecture</strong> (Playlist).</li><li>Supprimez la playlist enregistrée.</li><li>Ajoutez une nouvelle playlist.</li><li>Si l’application propose plusieurs modes de connexion, choisissez celui qui demande un <strong>identifiant</strong>, un <strong>mot de passe</strong> et l’<strong>adresse d’un serveur</strong>.</li><li>Saisissez vos identifiants et votre mot de passe habituels.</li><li>Renseignez l’adresse du serveur :</li></ol>
 <div class="url"><code>${SERVER}</code><button class="copy-url" type="button">Copier l’adresse</button></div>
 <p>Validez et relancez votre application.</p>
 <div class="tip">L’adresse doit être saisie exactement comme ci-dessus, sans espace, avec « http:// » au début et « :8080 » à la fin.</div>` },
-  { cat: "Connexion", q: "Mon identifiant ou mon mot de passe est refusé",
+  { cat: "Connexion", q: "Mon identifiant ou mon mot de passe est refusé", id: "identifiants-refuses",
+    short: "C’est presque toujours une faute de frappe : un espace en trop, une majuscule, un O à la place d’un 0.",
+    keys: "mdp code login incorrect invalide faux refuse", rel: ["connexion-pi-connect", "acces-coupe"],
     a: `<p>Dans la grande majorité des cas, c’est une petite erreur de saisie. Vérifiez dans l’ordre :</p>
 <ul><li>Aucun espace avant ou après l’identifiant et le mot de passe (fréquent après un copier-coller).</li><li>Les majuscules et minuscules sont respectées.</li><li>Les caractères qui se ressemblent : la lettre O et le chiffre 0, la lettre l et le chiffre 1.</li><li>Le clavier n’a pas ajouté de majuscule automatique en début de saisie.</li><li>Vous utilisez bien l’adresse du serveur indiquée dans cette FAQ si vous êtes sur Zen Player ou IPTV Smarters Pro.</li></ul>
 <p>Si le message persiste, écrivez-moi sur Snap avec une capture d’écran de l’erreur. Votre abonnement est peut-être arrivé à échéance.</p>` },
-  { cat: "Connexion", q: "Un message d’erreur s’affiche (serveur inaccessible, échec d’authentification…)",
+  { cat: "Connexion", q: "J’ai un message d’erreur (serveur inaccessible, échec d’authentification…)", id: "message-erreur",
+    short: "Le message indique la cause : identifiants, connexion internet ou adresse du serveur.",
+    keys: "erreur error bug serveur authentification reseau timeout", rel: ["identifiants-refuses", "connexion-autre-appli"],
     a: `<p>Le message indique souvent l’origine du problème :</p>
 <ul><li><strong>Échec d’authentification</strong> ou identifiants invalides : vérifiez vos identifiants (voir la question précédente).</li><li><strong>Serveur inaccessible</strong>, délai dépassé ou erreur réseau : vérifiez votre connexion internet, redémarrez votre box ou routeur, puis relancez l’application.</li><li><strong>Adresse du serveur invalide</strong> : retapez-la exactement comme indiqué dans la FAQ.</li></ul>
 <p>Si rien ne change après ces vérifications, envoyez-moi une capture d’écran du message sur Snap.</p>` },
 
-  { cat: "Lecture", q: "L’image saccade ou se fige (buffering)",
+  { cat: "Lecture", q: "L’image saccade, se fige ou charge en boucle", id: "image-saccade",
+    short: "C’est presque toujours la connexion : passez en câble Ethernet et coupez les autres usages d’internet.",
+    keys: "lag rame coupe freeze buffering bug lent tourne wifi pixel", rel: ["chaine-hs", "appareil-lent"],
     a: `<p>Les saccades viennent presque toujours de la connexion internet ou de l’appareil. Essayez dans l’ordre :</p>
 <ol><li>Testez une vidéo sur un autre service : si elle saccade aussi, le problème vient de votre connexion.</li><li>Rapprochez-vous de la box ou, mieux, branchez votre appareil en <strong>câble Ethernet</strong>.</li><li>Mettez en pause les téléchargements et les autres écrans qui utilisent internet en même temps.</li><li>Débranchez votre box ou routeur 30 secondes, rebranchez-le et patientez quelques minutes.</li><li>Fermez complètement l’application, puis rouvrez-la.</li><li>Essayez une autre chaîne : si une seule chaîne pose problème, voir « Une chaîne ne fonctionne pas ».</li></ol>
 <div class="tip">Le Wi-Fi saturé aux heures de forte affluence (soirée, week-end) est une cause très courante. Le câble Ethernet est la solution la plus fiable.</div>` },
-  { cat: "Lecture", q: "Une chaîne ne fonctionne pas",
+  { cat: "Lecture", q: "Une chaîne ne marche pas", id: "chaine-hs",
+    short: "Testez 2 ou 3 autres chaînes. Si une seule est concernée, attendez quelques minutes puis signalez-la-moi.",
+    keys: "chaine noir ecran marche pas indisponible match foot sport", rel: ["image-saccade", "acces-coupe"],
     a: `<ol><li>Essayez 2 ou 3 autres chaînes. Si aucune ne fonctionne, reportez-vous à la question sur les saccades ou la connexion.</li><li>Si une seule chaîne est concernée, attendez quelques minutes puis réessayez : une chaîne peut être temporairement indisponible.</li><li>Relancez l’application et testez à nouveau.</li></ol>
 <p>Si la chaîne ne revient pas, signalez-la-moi sur Snap en indiquant son <strong>nom exact</strong>, l’heure de votre essai et votre application.</p>` },
-  { cat: "Lecture", q: "L’application reste bloquée sur l’écran de chargement",
+  { cat: "Lecture", q: "L’appli reste bloquée sur le chargement", id: "chargement-bloque",
+    short: "Fermez l’appli, redémarrez l’appareil, puis supprimez et rajoutez votre liste de lecture.",
+    keys: "charge tourne bloque ecran noir demarre ouvre plus", rel: ["connexion-pi-connect", "vider-cache"],
     a: `<ol><li>Vérifiez que votre internet fonctionne.</li><li>Fermez complètement l’application puis relancez-la.</li><li>Redémarrez votre appareil.</li><li>Supprimez puis rajoutez votre liste de lecture (voir « Je n’arrive pas à me connecter à P.I Connect »).</li><li>En dernier recours, désinstallez puis réinstallez l’application.</li></ol>
 <div class="tip">Avant de désinstaller, notez votre identifiant, votre mot de passe et l’adresse du serveur pour pouvoir vous reconnecter.</div>` },
-  { cat: "Lecture", q: "Je n’ai pas de son, ou le son est décalé",
+  { cat: "Lecture", q: "Je n’ai pas de son, ou il est décalé", id: "probleme-son",
+    short: "Vérifiez le volume, puis changez de piste audio dans le menu du lecteur.",
+    keys: "son audio muet volume decale voix langue", rel: ["chaine-hs"],
     a: `<ul><li>Vérifiez que le volume de l’appareil et celui du téléviseur ne sont pas à zéro ou en sourdine.</li><li>Pendant la lecture, ouvrez le menu audio du lecteur et choisissez une autre piste ou un autre format.</li><li>Si l’application propose plusieurs lecteurs vidéo dans ses paramètres, essayez-en un autre.</li><li>Fermez l’application, redémarrez votre appareil, puis testez à nouveau.</li></ul>
 <p>Si le problème ne concerne qu’une chaîne, signalez-la-moi sur Snap.</p>` },
 
-  { cat: "Appareil", q: "Comment vider le cache de l’application ?",
+  { cat: "Appareil", q: "Comment vider le cache de l’application ?", id: "vider-cache",
+    short: "Paramètres de l’appareil › Applications › l’appli › Stockage › Vider le cache.",
+    keys: "cache stockage nettoyer memoire android fire tv", rel: ["appareil-lent", "chargement-bloque"],
     a: `<p>Vider le cache règle souvent les blocages et les lenteurs. Le chemin varie selon l’appareil, mais sur la plupart des appareils Android et Fire TV :</p>
 <ol><li>Ouvrez les <strong>Paramètres</strong> de l’appareil.</li><li>Allez dans <strong>Applications</strong> (ou Gérer les applications).</li><li>Sélectionnez l’application concernée.</li><li>Choisissez <strong>Stockage</strong>, puis <strong>Vider le cache</strong>.</li></ol>
 <div class="tip">Choisissez « Vider le cache » et non « Effacer les données » : cette seconde option supprime aussi votre liste de lecture et vos réglages. Sur iPhone, iPad et Apple TV, il n’y a pas de bouton dédié : désinstallez puis réinstallez l’application.</div>` },
-  { cat: "Appareil", q: "Comment mettre à jour l’application ?",
+  { cat: "Appareil", q: "Comment mettre à jour l’application ?", id: "mise-a-jour",
+    short: "Quand une mise à jour existe, un message s’affiche à l’ouverture de l’appli : suivez-le.",
+    keys: "maj update version nouvelle", rel: ["vider-cache"],
     a: `<p>Une application à jour corrige de nombreux problèmes de connexion et de lecture.</p>
 <p>Quand une mise à jour est disponible, un message s’affiche à l’ouverture de l’application. Il suffit de suivre les indications à l’écran.</p>` },
-  { cat: "Appareil", q: "Mon appareil est lent ou plante régulièrement",
+  { cat: "Appareil", q: "Mon appareil rame ou plante", id: "appareil-lent",
+    short: "Redémarrez-le, libérez de l’espace et videz le cache de l’application.",
+    keys: "lent rame plante crash bug freeze box tv stick", rel: ["vider-cache", "image-saccade"],
     a: `<ul><li>Éteignez l’appareil, débranchez-le 30 secondes, puis rallumez-le.</li><li>Fermez les applications que vous n’utilisez pas.</li><li>Libérez de l’espace de stockage en supprimant les applications et fichiers inutiles.</li><li>Installez les mises à jour du système de l’appareil.</li><li>Videz le cache de l’application (voir la question dédiée).</li></ul>
 <p>Un appareil ancien ou presque plein peut avoir du mal à lire une vidéo en continu : c’est souvent la vraie cause des saccades.</p>` },
 
-  { cat: "Abonnement", q: "Comment souscrire à un abonnement P.I Connect ?",
-    a: `<p>Pour toute demande de souscription, écrivez-moi directement sur Snap. Je vous donnerai les informations nécessaires et je vous accompagnerai dans votre démarche.</p>` },
-  { cat: "Abonnement", q: "Mon accès s’est arrêté d’un coup : mon abonnement est-il terminé ?",
+  { cat: "Abonnement", q: "Comment m’abonner et installer l’application ?", id: "souscrire",
+    short: "Installez d’abord l’application P.I Connect avec Downloader (code 5573793), puis écrivez-moi sur Snap pour activer votre abonnement.",
+    keys: "abonner acheter prix tarif offre souscrire commande installer installation telecharger downloader apk code fire tv stick amazon google tv xiaomi android smart tv sources inconnues", rel: ["plusieurs-appareils", "mise-a-jour"],
+    a: `<p>Deux étapes : installer l’application, puis activer votre abonnement.</p>
+<p class="devices">Compatible : <span>Smart TV Google TV</span><span>Amazon Fire TV Stick</span><span>Xiaomi TV Stick</span></p>
+
+<h4 class="step-h"><b>1</b> Installez l’application Downloader</h4>
+<p>Ouvrez le magasin d’applications de votre appareil (<strong>Appstore</strong> sur Fire TV, <strong>Google Play</strong> sur Google TV et Xiaomi), cherchez <strong>Downloader</strong> et installez-la.</p>
+
+<h4 class="step-h"><b>2</b> Autorisez Downloader à installer des applications</h4>
+<p>Cette manipulation est différente selon votre appareil. Choisissez le vôtre :</p>
+<div class="dev-tabs" role="tablist">
+  <button type="button" role="tab" data-dev="fire" aria-selected="true">Fire TV Stick</button>
+  <button type="button" role="tab" data-dev="gtv" aria-selected="false">Google TV</button>
+  <button type="button" role="tab" data-dev="xiaomi" aria-selected="false">Xiaomi / Android TV</button>
+</div>
+<div class="dev-panel" data-panel="fire">
+  <ol>
+    <li>Depuis l’accueil : <span class="path">Paramètres ⚙ › Ma Fire TV › À propos</span></li>
+    <li>Cliquez <strong>7 fois</strong> sur <strong>Fire TV</strong> (le nom de votre appareil). Un message indique que vous êtes maintenant développeur.</li>
+    <li>Revenez à <span class="path">Ma Fire TV › Options pour les développeurs</span></li>
+    <li>Ouvrez <strong>Installer des applications inconnues</strong>, sélectionnez <strong>Downloader</strong> et passez-le sur <strong>Activé</strong>.</li>
+  </ol>
+</div>
+<div class="dev-panel" data-panel="gtv" hidden>
+  <ol>
+    <li>Ouvrez <span class="path">Paramètres › Système › À propos</span></li>
+    <li>Descendez jusqu’à <strong>Build de l’OS Android TV</strong> et cliquez dessus <strong>7 fois</strong>. Un message indique que vous êtes développeur.</li>
+    <li>Revenez à <span class="path">Paramètres › Applications › Sécurité et restrictions › Sources inconnues</span></li>
+    <li>Sélectionnez <strong>Downloader</strong> et activez-le.</li>
+  </ol>
+</div>
+<div class="dev-panel" data-panel="xiaomi" hidden>
+  <ol>
+    <li>Ouvrez <span class="path">Paramètres › Préférences de l’appareil › Sécurité et restrictions</span></li>
+    <li>Choisissez <strong>Sources inconnues</strong>.</li>
+    <li>Sélectionnez <strong>Downloader</strong> et activez-le.</li>
+  </ol>
+</div>
+<div class="tip">Les noms des menus peuvent varier légèrement selon le modèle et la version de votre appareil.</div>
+
+<h4 class="step-h"><b>3</b> Téléchargez et installez P.I Connect</h4>
+${SCREENS_DL}
+<ol>
+  <li>Ouvrez <strong>Downloader</strong>, tapez le code ci-dessous dans le champ, puis <strong>Go</strong>.</li>
+</ol>
+<div class="url"><code>${DL_CODE}</code><button class="copy-url" type="button" data-label="Copier le code">Copier le code</button></div>
+<ol start="2">
+  <li>Patientez pendant le téléchargement.</li>
+  <li>Quand la fenêtre s’affiche, choisissez <strong>Installer</strong>, puis <strong>Ouvrir</strong>.</li>
+</ol>
+<div class="tip">La fenêtre d’installation ne s’affiche pas ? Dans Downloader, allez dans <strong>Files</strong> (Fichiers), sélectionnez le fichier <strong>my tivimate custom.apk</strong>, puis <strong>Installer</strong> et <strong>Ouvrir</strong>.</div>
+
+<h4 class="step-h"><b>4</b> Activez votre abonnement</h4>
+<p>Une fois l’application installée, écrivez-moi sur Snap : je vous envoie vos accès et je vous accompagne pour la première connexion.</p>` },
+  { cat: "Abonnement", q: "Plus rien ne marche d’un coup : mon abonnement est terminé ?", id: "acces-coupe",
+    short: "Probablement. Envoyez-moi votre identifiant sur Snap, je vérifie et je vous explique comment renouveler.",
+    keys: "expire fin termine renouveler renouvellement coupe arrete", rel: ["souscrire", "identifiants-refuses"],
     a: `<p>Si plus aucune chaîne ne fonctionne alors que votre internet marche bien et que vous n’avez rien modifié, la date de fin de votre abonnement est peut-être atteinte.</p>
 <p>Écrivez-moi sur Snap avec votre <strong>identifiant</strong> : je vérifie l’état de votre abonnement et je vous explique comment le renouveler.</p>` },
-  { cat: "Abonnement", q: "Puis-je utiliser mon abonnement sur plusieurs appareils ?",
+  { cat: "Abonnement", q: "Je peux utiliser mon abonnement sur plusieurs appareils ?", id: "plusieurs-appareils",
+    short: "Oui, mais un seul écran à la fois.",
+    keys: "deux ecrans multi plusieurs tele telephone partage simultane", rel: ["souscrire"],
     a: `<p>Oui, vous pouvez installer l’application et saisir vos identifiants sur plusieurs appareils, à condition de ne pas les utiliser en même temps. Votre abonnement donne droit à <strong>un seul écran à la fois</strong>.</p>
 <div class="tip">Si vous regardez sur deux appareils en même temps, la lecture peut se couper ou se bloquer. Fermez l’application sur le premier appareil avant d’utiliser le second.</div>` },
-  { cat: "Abonnement", q: "Comment bien me contacter pour être aidé plus vite ?",
+  { cat: "Abonnement", q: "Comment vous contacter pour être aidé plus vite ?", id: "bien-me-contacter",
+    short: "Sur Snap, avec votre identifiant, votre appareil et une capture de l’erreur.",
+    keys: "contact snap aide joindre support message", rel: [],
     a: `<p>Plus votre message est précis, plus la réponse est rapide. Indiquez :</p>
 <ul><li>Votre identifiant.</li><li>Votre appareil (téléviseur, box, téléphone, tablette…) et l’application utilisée.</li><li>Le message d’erreur exact, ou mieux, une capture d’écran.</li><li>Ce que vous avez déjà essayé et l’heure à laquelle le problème est apparu.</li></ul>` }
 ];
@@ -328,14 +741,14 @@ const ROW_TITLE = { "Connexion": "Connexion et identifiants", "Lecture": "Image,
 
 const snapUrl = "https://www.snapchat.com/add/" + encodeURIComponent(SNAP_USERNAME);
 document.getElementById("snapLink").href = snapUrl;
-document.getElementById("sheetSnap").href = snapUrl;
-document.getElementById("snapHandle").textContent = SNAP_USERNAME;
+document.getElementById("sheetSnap").href = snapUrl;document.getElementById("snapHandle").textContent = SNAP_USERNAME;
 
 // Recherche sans tenir compte des accents
 const ACCENTS = new RegExp("[" + String.fromCharCode(0x300) + "-" + String.fromCharCode(0x36f) + "]", "g");
 const norm = s => s.normalize("NFD").replace(ACCENTS, "").toLowerCase();
 const plain = h => h.replace(/<button[^>]*>.*?<\/button>/g, " ").replace(/<[^>]+>/g, " ");
-FAQ.forEach(f => f.hay = norm(f.cat + " " + f.q + " " + plain(f.a)));
+FAQ.forEach(f => f.hay = norm([f.cat, f.q, f.short, f.keys, plain(f.a)].join(" ")));
+const byId = Object.fromEntries(FAQ.map(f => [f.id, f]));
 
 function highlight(text, words) {
   if (!words.length) return text;
@@ -356,20 +769,41 @@ function card(f, words = []) {
   const b = document.createElement("button");
   b.type = "button"; b.className = "card";
   b.style.setProperty("--art", ART[f.cat]);
-  b.innerHTML = `<span class="k"><i></i>${f.cat}</span><span class="t">${highlight(f.q, words)}</span>`;
+  b.innerHTML = `<span class="k"><i></i>${f.cat}</span><span class="t">${highlight(f.q, words)}</span><span class="go" aria-hidden="true">›</span>`;
   b.onclick = () => openSheet(f);
   return b;
 }
 
-// Rangées par thème
+// Rangées : les plus demandées d'abord, puis une rangée par thème
 const faqEl = document.getElementById("faq");
-[...new Set(FAQ.map(f => f.cat))].forEach(cat => {
-  const items = FAQ.filter(f => f.cat === cat);
+function row(title, sub, items, ranked = false) {
   const s = document.createElement("section");
   s.className = "rowblock";
-  s.innerHTML = `<h2>${ROW_TITLE[cat] || cat} <small>${items.length} question${items.length > 1 ? "s" : ""}</small></h2><div class="rail"></div>`;
-  items.forEach(f => s.querySelector(".rail").appendChild(card(f)));
+  s.innerHTML = `<h2>${title} <small>${sub}</small></h2><div class="rail"></div>`;
+  items.forEach((f, i) => {
+    if (!ranked) return s.querySelector(".rail").appendChild(card(f));
+    const w = document.createElement("div");
+    w.className = "ranked";
+    w.innerHTML = `<span class="num" aria-hidden="true">${i + 1}</span>`;
+    w.appendChild(card(f));
+    s.querySelector(".rail").appendChild(w);
+  });
   faqEl.appendChild(s);
+}
+const popular = FAQ.filter(f => f.top);
+if (popular.length) row("Les plus demandées", "le top des questions", popular, true);
+[...new Set(FAQ.map(f => f.cat))].forEach(cat => {
+  const items = FAQ.filter(f => f.cat === cat);
+  row(ROW_TITLE[cat] || cat, `${items.length} question${items.length > 1 ? "s" : ""}`, items);
+});
+
+// Recherches fréquentes
+const suggest = document.getElementById("suggest");
+["installer", "connexion", "saccade", "chaîne", "abonnement"].forEach(t => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = t;
+  b.onclick = () => { q.value = t; search(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  suggest.appendChild(b);
 });
 
 // Recherche
@@ -395,26 +829,70 @@ document.getElementById("goSearch").onclick = () => { q.focus(); };
 // Fiche réponse
 const overlay = document.getElementById("overlay");
 let lastFocus = null;
+const sheetFoot = document.getElementById("sheetFoot"), fbQ = document.getElementById("fbQ"), fbBtns = document.querySelector(".fb-btns");
+const copyLink = document.getElementById("copyLink");
+// Le lien direct n'a de sens que sur le vrai site (pas dans un aperçu intégré)
+copyLink.hidden = window.top !== window;
+let current = null;
 function openSheet(f) {
-  lastFocus = document.activeElement;
+  if (overlay.hidden) lastFocus = document.activeElement;
+  current = f;
   document.getElementById("sheetArt").style.setProperty("--art", ART[f.cat]);
   document.getElementById("sheetCat").textContent = f.cat;
   document.getElementById("sheetTitle").textContent = f.q;
+  document.getElementById("sheetShort").textContent = f.short;
   document.getElementById("sheetAns").innerHTML = f.a;
+  const rel = (f.rel || []).map(id => byId[id]).filter(Boolean);
+  const relEl = document.getElementById("sheetRel");
+  relEl.innerHTML = rel.length ? "<h4>Voir aussi</h4>" : "";
+  rel.forEach(r => { const b = document.createElement("button"); b.type = "button"; b.textContent = r.q; b.onclick = () => openSheet(r); relEl.appendChild(b); });
+  fbQ.textContent = "Cette réponse vous a aidé ?"; fbBtns.hidden = false;
+  sheetFoot.classList.remove("alert");
+  copyLink.textContent = "Copier le lien de cette question";
   overlay.hidden = false;
+  overlay.querySelector(".sheet").scrollTop = 0;
+  try { history.replaceState(null, "", "#" + f.id); } catch (e) {}
   document.getElementById("close").focus();
 }
+document.getElementById("fb").addEventListener("click", e => {
+  const b = e.target.closest("[data-fb]");
+  if (!b) return;
+  fbBtns.hidden = true;
+  if (b.dataset.fb === "yes") { fbQ.textContent = "Super, bon visionnage ! 🍿"; }
+  else { fbQ.textContent = "Désolé ! Écrivez-moi, je règle ça avec vous."; sheetFoot.classList.add("alert"); }
+});
+copyLink.onclick = () => {
+  const url = location.href.split("#")[0] + "#" + current.id;
+  navigator.clipboard.writeText(url).then(() => copyLink.textContent = "Lien copié ✓").catch(() => copyLink.textContent = url);
+};
+// Onglets par appareil dans les réponses
+document.getElementById("sheetAns").addEventListener("click", e => {
+  const tab = e.target.closest("[data-dev]");
+  if (!tab) return;
+  const box = tab.closest(".ans");
+  box.querySelectorAll("[data-dev]").forEach(t => t.setAttribute("aria-selected", t === tab));
+  box.querySelectorAll(".dev-panel").forEach(p => p.hidden = p.dataset.panel !== tab.dataset.dev);
+});
 document.getElementById("sheetAns").addEventListener("click", e => {
   const btn = e.target.closest(".copy-url");
   if (!btn) return;
   const code = btn.parentElement.querySelector("code");
-  const done = m => { btn.textContent = m; setTimeout(() => btn.textContent = "Copier l’adresse", 2000); };
+  const label = btn.dataset.label || "Copier l’adresse";
+  const done = m => { btn.textContent = m; setTimeout(() => btn.textContent = label, 2000); };
   navigator.clipboard.writeText(code.textContent).then(() => done("Copié ✓")).catch(() => {
     const r = document.createRange(); r.selectNodeContents(code);
     const s = getSelection(); s.removeAllRanges(); s.addRange(r); done("Sélectionnée, copiez-la");
   });
 });
-function closeSheet() { overlay.hidden = true; lastFocus && lastFocus.focus(); }
+function closeSheet() {
+  overlay.hidden = true;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  lastFocus && lastFocus.focus();
+}
+document.getElementById("openInstall").onclick = e => { e.preventDefault(); openSheet(byId.souscrire); };
+// Ouvre directement la question si le lien contient son id (ex. …#chaine-hs)
+const fromHash = byId[decodeURIComponent(location.hash.slice(1))];
+if (fromHash) openSheet(fromHash);
 document.getElementById("close").onclick = closeSheet;
 overlay.addEventListener("click", e => { if (e.target === overlay) closeSheet(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !overlay.hidden) closeSheet(); });
@@ -430,3 +908,4 @@ copyBtn.onclick = () => {
   });
 };
 </script>
+</html>
