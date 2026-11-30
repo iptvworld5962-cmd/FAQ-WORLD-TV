@@ -56,6 +56,41 @@ nav {
 #q::-webkit-search-cancel-button { display: none; }
 #clear { position: absolute; right: 4px; top: 50%; translate: 0 -50%; border: 0; background: none; color: var(--muted); font-size: 22px; width: 30px; height: 30px; cursor: pointer; }
 @media (max-width: 720px) { .nav-links { display: none; } .brand { font-size: 28px; } }
+/* Bande « Je veux Netflex » sous la recherche : accès direct au tuto d'abonnement, séparée de la FAQ */
+.nf-band {
+  position: relative; display: flex; align-items: center; gap: 18px; overflow: hidden;
+  padding-block: 16px; color: #fff; text-decoration: none;
+  background: linear-gradient(90deg, #b20710 0%, var(--red) 55%, #b20710 100%);
+  box-shadow: 0 10px 30px rgba(227,38,47,.25);
+}
+.nf-band::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.18) 50%, transparent 70%);
+  translate: -100% 0; animation: nfShine 4s ease-in-out infinite;
+}
+@keyframes nfShine { 60%, 100% { translate: 100% 0; } }
+.nf-tag { flex: none; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; background: rgba(0,0,0,.35); border-radius: 3px; padding: 5px 9px; }
+.nf-text { display: flex; flex-direction: column; min-width: 0; }
+.nf-text b { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: .03em; }
+.nf-text small { font-size: 14px; color: rgba(255,255,255,.88); }
+.nf-go {
+  flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 15px; background: #fff; color: #0b0b0c; border-radius: 4px; padding: 11px 18px;
+  transition: transform .15s;
+}
+.nf-go svg { width: 18px; height: 18px; }
+.nf-band:hover .nf-go { transform: translateX(4px); }
+.nf-band:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+/* Repère FAQ : marque clairement le début du centre d'aide */
+.faq-divider { display: flex; align-items: center; gap: 12px; padding-block: 26px 0; font-size: 14px; color: var(--muted); }
+.faq-divider b { font-family: var(--display); font-weight: 400; font-size: 26px; letter-spacing: .06em; color: var(--ink); border-left: 4px solid var(--red); padding-left: 10px; line-height: 1; }
+.faq-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+@media (max-width: 720px) {
+  .nf-band { flex-wrap: wrap; gap: 8px 12px; padding-block: 14px; }
+  .nf-text b { font-size: 28px; }
+  .nf-go { width: 100%; justify-content: center; margin-left: 0; }
+  .faq-divider { padding-top: 20px; font-size: 13px; }
+}
 
 /* Héros */
 .hero {
@@ -272,6 +307,19 @@ footer { padding-block: 30px 44px; color: #6b6b73; font-size: 13px; }
 .dev-tabs button:hover { color: var(--ink); border-color: var(--ink); }
 .dev-tabs button[aria-selected="true"] { background: var(--ink); color: #0b0b0c; border-color: var(--ink); }
 .dev-tabs button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+/* Choix de l'appareil : une couleur par appareil (--c), logo bien visible */
+.dev-tabs.pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+.dev-tabs.pick button {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px;
+  font-size: 15px; color: var(--ink); border: 2px solid color-mix(in srgb, var(--c) 55%, transparent);
+  background: color-mix(in srgb, var(--c) 14%, transparent); border-radius: 8px; transition: background .15s, transform .15s;
+}
+.dev-tabs.pick button i { font-style: normal; font-size: 28px; line-height: 1; }
+.dev-tabs.pick button i svg { display: block; width: 28px; height: 28px; }
+.dev-tabs.pick button:hover { border-color: var(--c); background: color-mix(in srgb, var(--c) 26%, transparent); transform: translateY(-2px); }
+.dev-tabs.pick button[aria-selected="true"] { background: var(--c); border-color: var(--c); color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--c) 45%, transparent); }
+.dev-tabs.pick button:is([data-dev="android"], [data-dev="fire"])[aria-selected="true"] { color: #0b0b0c; }
+@media (max-width: 720px) { .dev-tabs.pick button { font-size: 13px; padding: 10px 4px; } .dev-tabs.pick button i { font-size: 24px; } .dev-tabs.pick button i svg { width: 24px; height: 24px; } }
 .scr.dl { background: #17181c; font-family: Roboto, Arial, sans-serif; }
 .scr.dl .dlbar { background: #f57c00; color: #fff; font-weight: 700; font-size: 10px; padding: 6px 10px; }
 .scr.dl .dlbody { padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
@@ -413,15 +461,18 @@ footer a:hover { color: var(--ink); }
   </div>
 </nav>
 
+<a class="nf-band pad" href="#souscrire" id="navNetflex">
+  <span class="nf-tag">Nouveau client</span>
+  <span class="nf-text"><b>Je veux Netflex</b><small>Abonnement et installation de l’application, étape par étape</small></span>
+  <span class="nf-go">Comment m’abonner<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</a>
+
+<div class="faq-divider pad"><b>FAQ</b><span>Déjà abonné ? Toutes les réponses à vos questions</span></div>
+
 <header class="hero pad" id="top">
   <div class="hero-inner">
-    <div class="badge"><b>W</b> Centre d’aide · P.I Connect</div>
     <h1>Un souci avec<br>vos chaînes&nbsp;?</h1>
-    <p>Trouvez la solution en quelques secondes, ou écrivez-moi directement sur Snapchat.</p>
-    <div class="hero-actions">
-      <button class="btn btn-white" type="button" id="goSearch"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>Chercher une solution</button>
-      <a class="btn btn-grey" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01" stroke-linecap="round"/></svg>Contacter l’assistance</a>
-    </div>
+    <p>Tapez votre problème dans la recherche, ou choisissez un thème ci-dessous.</p>
     <div class="suggest" id="suggest"><span>Recherches fréquentes :</span></div>
   </div>
 </header>
@@ -435,7 +486,7 @@ footer a:hover { color: var(--ink); }
 
   <div id="browse">
     <section class="rowblock" id="reflexes">
-      <h2>Top 3 des réflexes <small>à faire avant tout</small></h2>
+      <h2>Top 3 des réflexes <small>À faire avant tout</small></h2>
       <ol class="top3">
         <li><span class="num">1</span><div class="tile"><b>Fermez puis rouvrez l’application</b><span>Fermez-la vraiment, pas juste un retour à l’accueil.</span></div></li>
         <li><span class="num">2</span><div class="tile"><b>Débranchez la box ou le routeur 30&nbsp;s</b><span>Rebranchez et attendez que les voyants soient fixes.</span></div></li>
@@ -467,10 +518,6 @@ footer a:hover { color: var(--ink); }
       <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></span><b>Replay</b><span>Revenez en arrière sur les chaînes compatibles pour rattraper un programme.</span></li>
       <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" class="fill"/></svg></span><b>Enregistrements</b><span>Enregistrez un programme et regardez-le quand vous voulez.</span></li>
       <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><b>Favoris et Ma liste</b><span>Gardez vos chaînes, films et séries préférés à portée de main.</span></li>
-      <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><b>Contrôle parental</b><span>Protégez certaines catégories avec un code PIN.</span></li>
-      <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><b>Plusieurs listes</b><span>Ajoutez et gérez plusieurs listes de lecture dans l’appli.</span></li>
-      <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><b>Recherche</b><span>Trouvez une chaîne, un film ou une série en quelques lettres.</span></li>
-      <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><b>Personnalisation</b><span>Organisez les groupes, l’apparence et le lecteur à votre goût.</span></li>
     </ul>
 
     <div class="app-cta">
@@ -492,9 +539,9 @@ footer a:hover { color: var(--ink); }
     <div class="side">
       <h3>Pour aller plus vite, envoyez-moi</h3>
       <ul class="need">
-        <li><b>1</b><span>votre identifiant</span></li>
-        <li><b>2</b><span>l’appareil et l’application utilisés</span></li>
-        <li><b>3</b><span>le message d’erreur exact ou une capture d’écran</span></li>
+        <li><b>1</b><span>Votre identifiant</span></li>
+        <li><b>2</b><span>L’appareil et l’application utilisés</span></li>
+        <li><b>3</b><span>Le message d’erreur exact ou une capture d’écran</span></li>
       </ul>
       <pre class="tpl" id="tpl">Salut ! Souci avec WORLD TV.
 Identifiant :
@@ -543,17 +590,21 @@ document.getElementById("statusText").textContent = STATUS.message;
 //   short (réponse en une phrase), keys (mots que les clients tapent), rel (questions liées), a (réponse détaillée en HTML)
 // Blocs utiles dans les réponses : <div class="tip">astuce</div> et <div class="url"><code>adresse</code><button class="copy-url" type="button">Copier l’adresse</button></div>
 const SERVER = "http://1.fr2fr.top:8080";
+// Rappel des 3 réflexes du haut de page, affiché dans les fiches concernées
+const REFLEXES = `<div class="tip"><strong>Avant tout, les 3 réflexes :</strong> fermez puis rouvrez l’appli, débranchez la box 30 secondes, vérifiez que votre internet marche.</div>`;
+const APK_URL = "http://install-pure.com/downloads/TiviMateCustom.apk";
 
 // Écrans de l'appli P.I Connect redessinés (l'élément surligné est celui à sélectionner)
 const scrMenu = (title, items, hl) => `<div class="scr panel"><div class="dim"></div><div class="pn"><div class="pt">${title}</div>${
   items.map(([a, b], i) => `<div class="it${i === hl ? " hl" : ""}">${a}${b ? `<small>${b}</small>` : ""}</div>`).join("")}</div></div>`;
 const shot = (n, screen, caption) => `<figure class="tv">${screen}<figcaption><b>${n}</b><span>${caption}</span></figcaption></figure>`;
-const SCREENS_PI = `<div class="tvsteps" aria-label="Le parcours en images">
-${shot(1, `<div class="scr home"><div class="side"><div class="lg">P.I <span>CONNECT</span></div>${
+const scrHome = `<div class="scr home"><div class="side"><div class="lg">P.I <span>CONNECT</span></div>${
   ["Rechercher", "TV", "Films", "Séries", "Enregistrements", "Ma liste"].map(x => `<div class="it">${x}</div>`).join("")
 }<div class="it hl">⚙ Paramètres</div></div><div class="list">${
   ["Favoris", "Toutes les chaînes", "France", "Sport", "Enfants", "Documentaires"].map(x => `<div class="it">${x}</div>`).join("")
-}</div></div>`, "Ouvrez <strong>Paramètres</strong>, en bas du menu")}
+}</div></div>`;
+const SCREENS_PI = `<div class="tvsteps" aria-label="Le parcours en images">
+${shot(1, scrHome, "Ouvrez <strong>Paramètres</strong>, en bas du menu")}
 ${shot(2, scrMenu("Paramètres", [["Général"], ["Listes de lecture"], ["EPG (guide des programmes TV)"], ["Apparence"], ["Lecteur"], ["Télécommande"]], 1), "Choisissez <strong>Listes de lecture</strong>")}
 ${shot(3, scrMenu("Listes de lecture", [["✓ Pi Connect", "Chaînes, films, séries"], ["Tri des listes de lecture", "Par nom"], ["Ajouter une liste de lecture"], ["Mettre à jour toutes les listes"]], 0), "Sélectionnez votre liste <strong>Pi Connect</strong>")}
 ${shot(4, scrMenu("Pi Connect", [["Replay", "Xtream Codes"], ["Paramètres Xtream Codes"], ["Gérer les groupes"], ["Mettre à jour la liste de lecture"], ["Supprimer la liste de lecture"]], 4), "Descendez tout en bas : <strong>Supprimer la liste de lecture</strong>")}
@@ -581,6 +632,15 @@ const zenSources = hl => `<div class="scr zen src"><div class="zt">Vos sources I
 }<div class="pill del${hl === "del" ? " hl" : ""}">🗑 Supprimer</div><div class="zh">Autres sources</div><div class="pill add${hl === "add" ? " hl" : ""}">Ajouter une source</div></div><div class="zinfo"><div class="zname"><i></i>Votre source</div>${
   ["Xtream Status", "Date d’expiration", "Écrans simultanés", "Chaînes - Films - Séries"].map(x => `<div>${x}</div>`).join("")
 }</div></div></div>`;
+// Écrans redessinés : trouver la date de fin dans P.I Connect
+const SCREENS_EXP = `<div class="tvsteps" aria-label="Trouver la date de fin en images">
+${shot(1, scrHome, "À l’accueil, descendez à gauche sur <strong>Paramètres</strong>")}
+${shot(2, scrMenu("Paramètres", [["Général"], ["Listes de lecture"], ["EPG (guide des programmes TV)"], ["Apparence"], ["Lecteur"], ["Télécommande"]], 1), "Choisissez <strong>Listes de lecture</strong>")}
+${shot(3, scrMenu("Listes de lecture", [["✓ Pi Connect", "Chaînes, films, séries"], ["Tri des listes de lecture", "Par nom"], ["Ajouter une liste de lecture"], ["Mettre à jour toutes les listes"]], 0), "Sélectionnez votre liste <strong>Pi Connect</strong> (celle qui est cochée)")}
+${shot(4, scrMenu("Pi Connect", [["Priorité aux logos", "Préférer les logos de la liste"], ["Replay", "Xtream Codes"], ["User-Agent", "Non définie"], ["Paramètres Xtream Codes"], ["Gérer les groupes"]], 3), "Ouvrez <strong>Paramètres Xtream Codes</strong>")}
+${shot(5, scrMenu("Paramètres Xtream Codes", [["Format de sortie", "MPEG-TS"], ["Inclure les chaînes de télévision"], ["Inclure la VOD"], ["Appliquer les modifications"], ["Date d’expiration", "15/09/2027"], ["Nombre de connexions maximale", "1"]], 4), "Descendez jusqu’à <strong>Date d’expiration</strong> : c’est votre date de fin")}
+</div>`;
+
 const SCREENS_ZEN = `<div class="tvsteps" aria-label="Le parcours Zen Player en images">
 ${shot(1, zenSettings(true, -1), "Ouvrez <strong>Réglages</strong> dans le menu de gauche")}
 ${shot(2, zenSettings(false, 0), "Choisissez <strong>Vos sources IPTV</strong>")}
@@ -588,53 +648,44 @@ ${shot(3, zenSources("del"), "Sous Source active, appuyez sur <strong>Supprimer<
 ${shot(4, zenSources("add"), "Puis <strong>Ajouter une source</strong> : identifiant, mot de passe et adresse du serveur")}
 </div>`;
 const FAQ = [
-  { cat: "Connexion", q: "Je n’arrive pas à me connecter à P.I Connect", id: "connexion-pi-connect",
+  { cat: "Connexion", q: "P.I Connect ne se connecte pas ou reste bloquée", id: "connexion-pi-connect",
     short: "Supprimez votre liste de lecture dans les paramètres, puis ajoutez-la à nouveau avec vos identifiants.",
-    keys: "login connecter marche pas bug bloque playlist", rel: ["identifiants-refuses", "message-erreur", "chargement-bloque"],
-    a: `<p>Si un message d’erreur s’affiche ou si l’application reste bloquée en chargement, voici la manipulation à faire :</p>
-<p class="tv-hint">Le parcours en images (faites glisser) :</p>
+    keys: "login connecter marche pas bug bloque playlist charge chargement tourne ecran noir demarre ouvre plus", rel: ["identifiants-refuses", "vider-cache"],
+    a: `${REFLEXES}
+<p>Si ça ne suffit pas, supprimez puis rajoutez votre liste de lecture (faites glisser les images) :</p>
 ${SCREENS_PI}
-<ol><li>Ouvrez les <strong>Paramètres</strong> de l’application.</li><li>Allez dans la rubrique <strong>Listes de lecture</strong>.</li><li>Appuyez sur votre liste de lecture actuelle (<strong>Pi Connect</strong>).</li><li>Faites défiler jusqu’en bas et choisissez <strong>Supprimer la liste de lecture</strong>.</li><li>De retour dans Listes de lecture, choisissez <strong>Ajouter une liste de lecture</strong>.</li><li>Saisissez à nouveau votre identifiant et votre mot de passe.</li><li>Validez et patientez quelques instants.</li></ol>
-<div class="tip">Astuce : saisissez vos identifiants à la main ou, si vous les copiez-collez, vérifiez qu’aucun espace ne s’est glissé au début ou à la fin.</div>` },
+<p>Toujours bloqué ? Désinstallez puis réinstallez l’application. Notez d’abord votre identifiant et votre mot de passe.</p>` },
   { cat: "Connexion", q: "Je n’arrive pas à me connecter sur Zen Player ou IPTV Smarters Pro", id: "connexion-autre-appli",
     short: "Recréez la playlist en mode « identifiant + mot de passe + serveur », avec l’adresse du serveur ci-dessous.",
-    keys: "smarters zen iptv serveur url adresse dns playlist login", rel: ["identifiants-refuses", "message-erreur"],
-    a: `<p>Si vous utilisez une autre application que P.I Connect, suivez ces étapes :</p>
-<p class="tv-hint">Sur Zen Player, en images (faites glisser) :</p>
+    keys: "smarters zen iptv serveur url adresse dns playlist login iphone ipad apple", rel: ["identifiants-refuses"],
+    a: `<p>Sur Zen Player (faites glisser les images) :</p>
 ${SCREENS_ZEN}
-<ol><li>Ouvrez les paramètres de votre application.</li><li>Allez dans <strong>Liste de lecture</strong> (Playlist).</li><li>Supprimez la playlist enregistrée.</li><li>Ajoutez une nouvelle playlist.</li><li>Si l’application propose plusieurs modes de connexion, choisissez celui qui demande un <strong>identifiant</strong>, un <strong>mot de passe</strong> et l’<strong>adresse d’un serveur</strong>.</li><li>Saisissez vos identifiants et votre mot de passe habituels.</li><li>Renseignez l’adresse du serveur :</li></ol>
+<p>Sur IPTV Smarters Pro, c’est le même principe : supprimez la playlist, puis ajoutez-en une avec <strong>identifiant, mot de passe et adresse du serveur</strong> (Xtream Codes).</p>
+<p>L’adresse du serveur à saisir :</p>
 <div class="url"><code>${SERVER}</code><button class="copy-url" type="button">Copier l’adresse</button></div>
-<p>Validez et relancez votre application.</p>
-<div class="tip">L’adresse doit être saisie exactement comme ci-dessus, sans espace, avec « http:// » au début et « :8080 » à la fin.</div>` },
-  { cat: "Connexion", q: "Mon identifiant ou mon mot de passe est refusé", id: "identifiants-refuses",
-    short: "C’est presque toujours une faute de frappe : un espace en trop, une majuscule, un O à la place d’un 0.",
-    keys: "mdp code login incorrect invalide faux refuse", rel: ["connexion-pi-connect", "acces-coupe"],
-    a: `<p>Dans la grande majorité des cas, c’est une petite erreur de saisie. Vérifiez dans l’ordre :</p>
-<ul><li>Aucun espace avant ou après l’identifiant et le mot de passe (fréquent après un copier-coller).</li><li>Les majuscules et minuscules sont respectées.</li><li>Les caractères qui se ressemblent : la lettre O et le chiffre 0, la lettre l et le chiffre 1.</li><li>Le clavier n’a pas ajouté de majuscule automatique en début de saisie.</li><li>Vous utilisez bien l’adresse du serveur indiquée dans cette FAQ si vous êtes sur Zen Player ou IPTV Smarters Pro.</li></ul>
-<p>Si le message persiste, écrivez-moi sur Snap avec une capture d’écran de l’erreur. Votre abonnement est peut-être arrivé à échéance.</p>` },
-  { cat: "Connexion", q: "J’ai un message d’erreur (serveur inaccessible, échec d’authentification…)", id: "message-erreur",
-    short: "Le message indique la cause : identifiants, connexion internet ou adresse du serveur.",
-    keys: "erreur error bug serveur authentification reseau timeout", rel: ["identifiants-refuses", "connexion-autre-appli"],
-    a: `<p>Le message indique souvent l’origine du problème :</p>
-<ul><li><strong>Échec d’authentification</strong> ou identifiants invalides : vérifiez vos identifiants (voir la question précédente).</li><li><strong>Serveur inaccessible</strong>, délai dépassé ou erreur réseau : vérifiez votre connexion internet, redémarrez votre box ou routeur, puis relancez l’application.</li><li><strong>Adresse du serveur invalide</strong> : retapez-la exactement comme indiqué dans la FAQ.</li></ul>
-<p>Si rien ne change après ces vérifications, envoyez-moi une capture d’écran du message sur Snap.</p>` },
+<div class="tip">Tapez-la exactement comme ci-dessus, sans espace, avec « http:// » au début et « :8080 » à la fin.</div>` },
+  { cat: "Connexion", q: "Identifiants refusés ou message d’erreur", id: "identifiants-refuses",
+    short: "Le plus souvent, c’est une faute de frappe. Sinon, le message d’erreur indique la cause.",
+    keys: "mdp code login incorrect invalide faux refuse erreur error bug serveur authentification reseau timeout inaccessible", rel: ["connexion-pi-connect", "date-fin"],
+    a: `<p><strong>« Identifiants invalides » ou « échec d’authentification »</strong> : c’est presque toujours une erreur de saisie. Vérifiez :</p>
+<ul><li>Aucun espace avant ou après (fréquent après un copier-coller).</li><li>Les majuscules et minuscules.</li><li>Les caractères qui se ressemblent : la lettre O et le chiffre 0, la lettre l et le chiffre 1.</li></ul>
+<p><strong>« Serveur inaccessible », « délai dépassé » ou erreur réseau</strong> : c’est votre connexion internet. Faites les 3 réflexes : rouvrez l’appli, débranchez la box 30 secondes, vérifiez votre internet.</p>
+<p><strong>« Adresse du serveur invalide »</strong> (Zen Player, Smarters) : retapez-la exactement :</p>
+<div class="url"><code>${SERVER}</code><button class="copy-url" type="button">Copier l’adresse</button></div>
+<p>Toujours refusé ? Votre abonnement est peut-être terminé : vérifiez sa date de fin, ou envoyez-moi une capture de l’erreur sur Snap.</p>` },
 
   { cat: "Lecture", q: "L’image saccade, se fige ou charge en boucle", id: "image-saccade",
     short: "C’est presque toujours la connexion : passez en câble Ethernet et coupez les autres usages d’internet.",
     keys: "lag rame coupe freeze buffering bug lent tourne wifi pixel", rel: ["chaine-hs", "appareil-lent"],
-    a: `<p>Les saccades viennent presque toujours de la connexion internet ou de l’appareil. Essayez dans l’ordre :</p>
-<ol><li>Testez une vidéo sur un autre service : si elle saccade aussi, le problème vient de votre connexion.</li><li>Rapprochez-vous de la box ou, mieux, branchez votre appareil en <strong>câble Ethernet</strong>.</li><li>Mettez en pause les téléchargements et les autres écrans qui utilisent internet en même temps.</li><li>Débranchez votre box ou routeur 30 secondes, rebranchez-le et patientez quelques minutes.</li><li>Fermez complètement l’application, puis rouvrez-la.</li><li>Essayez une autre chaîne : si une seule chaîne pose problème, voir « Une chaîne ne fonctionne pas ».</li></ol>
-<div class="tip">Le Wi-Fi saturé aux heures de forte affluence (soirée, week-end) est une cause très courante. Le câble Ethernet est la solution la plus fiable.</div>` },
+    a: `${REFLEXES}
+<p>Si ça saccade encore :</p>
+<ol><li>Branchez votre appareil en <strong>câble Ethernet</strong>, ou rapprochez-le de la box.</li><li>Mettez en pause les téléchargements et les autres écrans qui utilisent internet.</li><li>Si une seule chaîne saccade, voir « Une chaîne ne marche pas ».</li></ol>
+<div class="tip">Le Wi-Fi est souvent saturé le soir et le week-end. Le câble Ethernet est la solution la plus fiable.</div>` },
   { cat: "Lecture", q: "Une chaîne ne marche pas", id: "chaine-hs",
     short: "Testez 2 ou 3 autres chaînes. Si une seule est concernée, attendez quelques minutes puis signalez-la-moi.",
-    keys: "chaine noir ecran marche pas indisponible match foot sport", rel: ["image-saccade", "acces-coupe"],
-    a: `<ol><li>Essayez 2 ou 3 autres chaînes. Si aucune ne fonctionne, reportez-vous à la question sur les saccades ou la connexion.</li><li>Si une seule chaîne est concernée, attendez quelques minutes puis réessayez : une chaîne peut être temporairement indisponible.</li><li>Relancez l’application et testez à nouveau.</li></ol>
-<p>Si la chaîne ne revient pas, signalez-la-moi sur Snap en indiquant son <strong>nom exact</strong>, l’heure de votre essai et votre application.</p>` },
-  { cat: "Lecture", q: "L’appli reste bloquée sur le chargement", id: "chargement-bloque",
-    short: "Fermez l’appli, redémarrez l’appareil, puis supprimez et rajoutez votre liste de lecture.",
-    keys: "charge tourne bloque ecran noir demarre ouvre plus", rel: ["connexion-pi-connect", "vider-cache"],
-    a: `<ol><li>Vérifiez que votre internet fonctionne.</li><li>Fermez complètement l’application puis relancez-la.</li><li>Redémarrez votre appareil.</li><li>Supprimez puis rajoutez votre liste de lecture (voir « Je n’arrive pas à me connecter à P.I Connect »).</li><li>En dernier recours, désinstallez puis réinstallez l’application.</li></ol>
-<div class="tip">Avant de désinstaller, notez votre identifiant, votre mot de passe et l’adresse du serveur pour pouvoir vous reconnecter.</div>` },
+    keys: "chaine noir ecran marche pas indisponible match foot sport", rel: ["image-saccade", "date-fin"],
+    a: `<ol><li>Essayez 2 ou 3 autres chaînes. Si aucune ne marche, c’est votre connexion : voir « L’image saccade, se fige ou charge en boucle ».</li><li>Si une seule chaîne est concernée, attendez quelques minutes : elle peut être temporairement indisponible.</li></ol>
+<p>Toujours rien ? Signalez-la-moi sur Snap avec son <strong>nom exact</strong> et l’heure de votre essai.</p>` },
   { cat: "Lecture", q: "Je n’ai pas de son, ou il est décalé", id: "probleme-son",
     short: "Vérifiez le volume, puis changez de piste audio dans le menu du lecteur.",
     keys: "son audio muet volume decale voix langue", rel: ["chaine-hs"],
@@ -643,7 +694,7 @@ ${SCREENS_ZEN}
 
   { cat: "Appareil", q: "Comment vider le cache de l’application ?", id: "vider-cache",
     short: "Paramètres de l’appareil › Applications › l’appli › Stockage › Vider le cache.",
-    keys: "cache stockage nettoyer memoire android fire tv", rel: ["appareil-lent", "chargement-bloque"],
+    keys: "cache stockage nettoyer memoire android fire tv", rel: ["appareil-lent", "connexion-pi-connect"],
     a: `<p>Vider le cache règle souvent les blocages et les lenteurs. Le chemin varie selon l’appareil, mais sur la plupart des appareils Android et Fire TV :</p>
 <ol><li>Ouvrez les <strong>Paramètres</strong> de l’appareil.</li><li>Allez dans <strong>Applications</strong> (ou Gérer les applications).</li><li>Sélectionnez l’application concernée.</li><li>Choisissez <strong>Stockage</strong>, puis <strong>Vider le cache</strong>.</li></ol>
 <div class="tip">Choisissez « Vider le cache » et non « Effacer les données » : cette seconde option supprime aussi votre liste de lecture et vos réglages. Sur iPhone, iPad et Apple TV, il n’y a pas de bouton dédié : désinstallez puis réinstallez l’application.</div>` },
@@ -659,20 +710,27 @@ ${SCREENS_ZEN}
 <p>Un appareil ancien ou presque plein peut avoir du mal à lire une vidéo en continu : c’est souvent la vraie cause des saccades.</p>` },
 
   { cat: "Abonnement", q: "Comment m’abonner et installer l’application ?", id: "souscrire",
-    short: "Installez d’abord l’application P.I Connect avec Downloader (code 5573793), puis écrivez-moi sur Snap pour activer votre abonnement.",
-    keys: "abonner acheter prix tarif offre souscrire commande installer installation telecharger downloader apk code fire tv stick amazon google tv xiaomi android smart tv sources inconnues", rel: ["plusieurs-appareils", "mise-a-jour"],
-    a: `<p>Deux étapes : installer l’application, puis activer votre abonnement.</p>
-<p class="devices">Compatible : <span>Smart TV Google TV</span><span>Amazon Fire TV Stick</span><span>Xiaomi TV Stick</span></p>
+    short: "Installez l’application (P.I Connect sur TV et Android, Zen IPTV Player sur iPhone), puis écrivez-moi sur Snap pour activer votre abonnement.",
+    keys: "abonner acheter prix tarif offre souscrire commande installer installation telecharger downloader apk code fire tv stick amazon google tv xiaomi android smart tv sources inconnues iphone ipad apple app store ios zen iptv player telephone smartphone portable tablette google play store", rel: ["plusieurs-appareils", "mise-a-jour"],
+    a: `<p>Sur quel appareil voulez-vous installer l’application ?</p>
+<div class="dev-group">
+<div class="dev-tabs pick" role="tablist">
+  <button type="button" role="tab" data-dev="tv" aria-selected="true" style="--c: #e3262f"><i>📺</i>Téléviseur</button>
+  <button type="button" role="tab" data-dev="ios" aria-selected="false" style="--c: #0a84ff"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.15 6.9c-.95 0-2.42-1.08-3.96-1.04-2.04.03-3.91 1.18-4.96 3.01-2.12 3.68-.55 9.1 1.52 12.09 1.01 1.45 2.2 3.09 3.79 3.04 1.52-.07 2.09-.99 3.94-.99 1.83 0 2.35.99 3.96.95 1.64-.03 2.68-1.48 3.68-2.95 1.16-1.69 1.64-3.33 1.66-3.42-.04-.01-3.18-1.22-3.22-4.86-.03-3.04 2.48-4.49 2.6-4.56-1.43-2.09-3.62-2.32-4.39-2.38-2-.16-3.68 1.09-4.62 1.09zm3.38-3.07c.84-1.01 1.4-2.43 1.25-3.83-1.21.05-2.66.8-3.53 1.82-.78.9-1.46 2.34-1.27 3.71 1.34.1 2.71-.69 3.55-1.7z"/></svg></i>iPhone / iPad</button>
+  <button type="button" role="tab" data-dev="android" aria-selected="false" style="--c: #3ddc84"><i><svg viewBox="3 6.5 18 13" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3.5 18.5a8.5 8.5 0 0 1 17 0zM8 15a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0zm5.8 0a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0z"/><path d="M8 11.3L6.2 8M16 11.3L17.8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i>Android</button>
+</div>
+<div class="dev-panel" data-panel="tv">
 
 <h4 class="step-h"><b>1</b> Installez l’application Downloader</h4>
 <p>Ouvrez le magasin d’applications de votre appareil (<strong>Appstore</strong> sur Fire TV, <strong>Google Play</strong> sur Google TV et Xiaomi), cherchez <strong>Downloader</strong> et installez-la.</p>
 
 <h4 class="step-h"><b>2</b> Autorisez Downloader à installer des applications</h4>
 <p>Cette manipulation est différente selon votre appareil. Choisissez le vôtre :</p>
-<div class="dev-tabs" role="tablist">
-  <button type="button" role="tab" data-dev="fire" aria-selected="true">Fire TV Stick</button>
-  <button type="button" role="tab" data-dev="gtv" aria-selected="false">Google TV</button>
-  <button type="button" role="tab" data-dev="xiaomi" aria-selected="false">Xiaomi / Android TV</button>
+<div class="dev-group">
+<div class="dev-tabs pick" role="tablist">
+  <button type="button" role="tab" data-dev="fire" aria-selected="true" style="--c: #ff9900"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><text x="12" y="14" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="currentColor" stroke="none">a</text><path d="M3.5 16.2c5 3.3 12 3.3 16.5-.2" stroke-width="1.8"/><path d="M17.2 14.8l2.9 1.1-.6 3" stroke-width="1.8"/></svg></i>Fire TV Stick</button>
+  <button type="button" role="tab" data-dev="gtv" aria-selected="false" style="--c: #4285f4"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M19.6 12a7.6 7.6 0 1 1-2.2-5.35"/><path d="M20.4 12h-8"/></svg></i>Google TV</button>
+  <button type="button" role="tab" data-dev="xiaomi" aria-selected="false" style="--c: #ff6900"><i><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="miMask"><rect width="24" height="24" fill="#fff"/><g fill="none" stroke="#000" stroke-width="2"><path d="M6 17V8h6.5a3 3 0 0 1 3 3v6"/><path d="M10.2 17v-5.2"/><path d="M18.3 8v9"/></g></mask><rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="currentColor" mask="url(#miMask)"/></svg></i>Xiaomi / Android TV</button>
 </div>
 <div class="dev-panel" data-panel="fire">
   <ol>
@@ -697,37 +755,59 @@ ${SCREENS_ZEN}
     <li>Sélectionnez <strong>Downloader</strong> et activez-le.</li>
   </ol>
 </div>
+</div>
 <div class="tip">Les noms des menus peuvent varier légèrement selon le modèle et la version de votre appareil.</div>
 
 <h4 class="step-h"><b>3</b> Téléchargez et installez P.I Connect</h4>
-${SCREENS_DL}
-<ol>
-  <li>Ouvrez <strong>Downloader</strong>, tapez le code ci-dessous dans le champ, puis <strong>Go</strong>.</li>
-</ol>
+<p>Ouvrez <strong>Downloader</strong>, tapez ce code puis <strong>Go</strong> :</p>
 <div class="url"><code>${DL_CODE}</code><button class="copy-url" type="button" data-label="Copier le code">Copier le code</button></div>
-<ol start="2">
-  <li>Patientez pendant le téléchargement.</li>
-  <li>Quand la fenêtre s’affiche, choisissez <strong>Installer</strong>, puis <strong>Ouvrir</strong>.</li>
-</ol>
+${SCREENS_DL}
 <div class="tip">La fenêtre d’installation ne s’affiche pas ? Dans Downloader, allez dans <strong>Files</strong> (Fichiers), sélectionnez le fichier <strong>my tivimate custom.apk</strong>, puis <strong>Installer</strong> et <strong>Ouvrir</strong>.</div>
 
-<h4 class="step-h"><b>4</b> Activez votre abonnement</h4>
+</div>
+<div class="dev-panel" data-panel="ios" hidden>
+<div class="tip">P.I Connect n’est pas disponible sur Apple. Sur iPhone et iPad, utilisez l’application <strong>Zen IPTV Player</strong>.</div>
+<h4 class="step-h"><b>1</b> Installez Zen IPTV Player</h4>
+<ol>
+  <li>Ouvrez l’<strong>App Store</strong>.</li>
+  <li>Cherchez <strong>Zen IPTV Player</strong>, puis appuyez sur <strong>Obtenir</strong>.</li>
+  <li>Une fois l’installation terminée, ouvrez l’application.</li>
+</ol>
+</div>
+<div class="dev-panel" data-panel="android" hidden>
+<p>Deux applications au choix :</p>
+<h4 class="step-h"><b>A</b> P.I Connect (recommandé)</h4>
+<ol>
+  <li>Sur votre téléphone, ouvrez <strong>Chrome</strong> et allez à l’adresse ci-dessous.</li>
+</ol>
+<div class="url"><code>${APK_URL}</code><button class="copy-url" type="button">Copier l’adresse</button></div>
+<ol start="2">
+  <li>Le fichier se télécharge. Si Chrome affiche un avertissement, choisissez <strong>Télécharger quand même</strong>.</li>
+  <li>Ouvrez le fichier téléchargé. Si le téléphone le demande, autorisez Chrome à <strong>installer des applications inconnues</strong>, puis revenez en arrière.</li>
+  <li>Appuyez sur <strong>Installer</strong>, puis <strong>Ouvrir</strong>.</li>
+</ol>
+<h4 class="step-h"><b>B</b> Ou Zen IPTV Player</h4>
+<ol>
+  <li>Ouvrez le <strong>Google Play Store</strong>.</li>
+  <li>Cherchez <strong>Zen IPTV Player</strong>, puis appuyez sur <strong>Installer</strong>.</li>
+</ol>
+</div>
+</div>
+
+<h4 class="step-h"><b>✓</b> Dernière étape : activez votre abonnement</h4>
 <p>Une fois l’application installée, écrivez-moi sur Snap : je vous envoie vos accès et je vous accompagne pour la première connexion.</p>` },
-  { cat: "Abonnement", q: "Plus rien ne marche d’un coup : mon abonnement est terminé ?", id: "acces-coupe",
-    short: "Probablement. Envoyez-moi votre identifiant sur Snap, je vérifie et je vous explique comment renouveler.",
-    keys: "expire fin termine renouveler renouvellement coupe arrete", rel: ["souscrire", "identifiants-refuses"],
-    a: `<p>Si plus aucune chaîne ne fonctionne alors que votre internet marche bien et que vous n’avez rien modifié, la date de fin de votre abonnement est peut-être atteinte.</p>
-<p>Écrivez-moi sur Snap avec votre <strong>identifiant</strong> : je vérifie l’état de votre abonnement et je vous explique comment le renouveler.</p>` },
+  { cat: "Abonnement", q: "Comment visualiser la date de fin de mon abonnement ?", id: "date-fin",
+    short: "Dans P.I Connect : Paramètres › Listes de lecture › Pi Connect › Paramètres Xtream Codes, puis descendez jusqu’à Date d’expiration.",
+    keys: "date fin expiration expire echeance validite jusqu quand voir verifier duree reste combien temps renouveler renouvellement termine coupe arrete",
+    rel: ["plusieurs-appareils", "souscrire"],
+    a: `<p>La date de fin s’affiche dans l’application P.I Connect (faites glisser les images) :</p>
+${SCREENS_EXP}
+<div class="tip">La date se lit jour/mois/année : <strong>15/09/2027</strong> signifie 15 septembre 2027. Écrivez-moi sur Snap quelques jours avant cette date pour renouveler sans coupure.</div>` },
   { cat: "Abonnement", q: "Je peux utiliser mon abonnement sur plusieurs appareils ?", id: "plusieurs-appareils",
     short: "Oui, mais un seul écran à la fois.",
     keys: "deux ecrans multi plusieurs tele telephone partage simultane", rel: ["souscrire"],
     a: `<p>Oui, vous pouvez installer l’application et saisir vos identifiants sur plusieurs appareils, à condition de ne pas les utiliser en même temps. Votre abonnement donne droit à <strong>un seul écran à la fois</strong>.</p>
-<div class="tip">Si vous regardez sur deux appareils en même temps, la lecture peut se couper ou se bloquer. Fermez l’application sur le premier appareil avant d’utiliser le second.</div>` },
-  { cat: "Abonnement", q: "Comment vous contacter pour être aidé plus vite ?", id: "bien-me-contacter",
-    short: "Sur Snap, avec votre identifiant, votre appareil et une capture de l’erreur.",
-    keys: "contact snap aide joindre support message", rel: [],
-    a: `<p>Plus votre message est précis, plus la réponse est rapide. Indiquez :</p>
-<ul><li>Votre identifiant.</li><li>Votre appareil (téléviseur, box, téléphone, tablette…) et l’application utilisée.</li><li>Le message d’erreur exact, ou mieux, une capture d’écran.</li><li>Ce que vous avez déjà essayé et l’heure à laquelle le problème est apparu.</li></ul>` }
+<div class="tip">Si vous regardez sur deux appareils en même temps, la lecture peut se couper ou se bloquer. Fermez l’application sur le premier appareil avant d’utiliser le second.</div>` }
 ];
 
 // Visuel de chaque thème (dégradés façon affiche)
@@ -799,7 +879,7 @@ if (popular.length) row("Les plus demandées", "le top des questions", popular, 
 
 // Recherches fréquentes
 const suggest = document.getElementById("suggest");
-["installer", "connexion", "saccade", "chaîne", "abonnement"].forEach(t => {
+["Installer", "Connexion", "Saccade", "Chaîne", "Abonnement"].forEach(t => {
   const b = document.createElement("button");
   b.type = "button"; b.textContent = t;
   b.onclick = () => { q.value = t; search(); window.scrollTo({ top: 0, behavior: "smooth" }); };
@@ -824,7 +904,6 @@ function search() {
 }
 q.addEventListener("input", search);
 clear.onclick = () => { q.value = ""; search(); q.focus(); };
-document.getElementById("goSearch").onclick = () => { q.focus(); };
 
 // Fiche réponse
 const overlay = document.getElementById("overlay");
@@ -869,9 +948,10 @@ copyLink.onclick = () => {
 document.getElementById("sheetAns").addEventListener("click", e => {
   const tab = e.target.closest("[data-dev]");
   if (!tab) return;
-  const box = tab.closest(".ans");
-  box.querySelectorAll("[data-dev]").forEach(t => t.setAttribute("aria-selected", t === tab));
-  box.querySelectorAll(".dev-panel").forEach(p => p.hidden = p.dataset.panel !== tab.dataset.dev);
+  const box = tab.closest(".dev-group") || tab.closest(".ans");
+  const own = box.classList.contains("dev-group") ? ":scope > " : "";
+  box.querySelectorAll(own + ".dev-tabs [data-dev]").forEach(t => t.setAttribute("aria-selected", t === tab));
+  box.querySelectorAll(own + ".dev-panel").forEach(p => p.hidden = p.dataset.panel !== tab.dataset.dev);
 });
 document.getElementById("sheetAns").addEventListener("click", e => {
   const btn = e.target.closest(".copy-url");
@@ -890,6 +970,7 @@ function closeSheet() {
   lastFocus && lastFocus.focus();
 }
 document.getElementById("openInstall").onclick = e => { e.preventDefault(); openSheet(byId.souscrire); };
+document.getElementById("navNetflex").onclick = e => { e.preventDefault(); openSheet(byId.souscrire); };
 // Ouvre directement la question si le lien contient son id (ex. …#chaine-hs)
 const fromHash = byId[decodeURIComponent(location.hash.slice(1))];
 if (fromHash) openSheet(fromHash);
